@@ -54,3 +54,13 @@ kitchenStatuses$ = ['Pending','Preparing','Ready','Cancelled'];
                 <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">
                      <?= h($ko['CUSTOMER_NAME']) ?>
                 </div>
+
+<?php if ($ko['NOTES']): ?>
+                <div style="font-size:12px;color:var(--text);margin-bottom:8px;background:#fff;padding:6px;border-radius:4px;">
+                     <?= h($ko['NOTES']) ?>
+                </div>
+                <?php endif; ?>
+                <div style="font-size:11px;color:var(--muted);margin-bottom:10px;">
+                    Started: <?= h($ko['STARTED_AT'] ?? '—') ?>
+                    <?php if ($ko['READY_AT']): ?><br>Ready: <?= h($ko['READY_AT']) ?><?php endif; ?>
+                </div>
