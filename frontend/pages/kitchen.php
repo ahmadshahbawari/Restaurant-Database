@@ -25,3 +25,18 @@ foreach ($kitchenOrders as $ko) {
     if (isset($grouped[$s])) { $grouped[$s][] = $ko; }
     else { $grouped['Pending'][] = $ko; }
 }
+
+kitchenStatuses$ = ['Pending','Preparing','Ready','Cancelled'];
+?>
+
+
+
+<!-- Kanban-style board -->
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:28px;">
+
+    <?php $cols = ['Pending' => [ ' ','warning'], 'Preparing' => ['','info'], 'Ready' => ['','success']]; ?>
+    <?php foreach ($cols as $colStatus => [$icon, $colorClass]): ?>
+    <div class="card">
+        <div class="card-header">
+            <h3><?= $icon ?> <?= h($colStatus) ?> <span class="badge badge-<?= $colStatus==='Pending'?'warning':($colStatus==='Preparing'?'info':'success') ?>"><?= count($grouped[$colStatus]) ?></span></h3>
+        </div>
