@@ -14,3 +14,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         : setFlash('danger', 'Update failed.');
     redirect('frontend/pages/kitchen.php');
 }
+
+$kitchenOrders = getAllKitchenOrders();
+
+// Group by status for board view
+$grouped = ['Pending' => [], 'Preparing' => [], 'Ready' => []];
+foreach ($kitchenOrders as $ko) {
+    $s = $ko['KITCHEN_STATUS'];
+    if ($s === 'Cancelled') continue;
+    if (isset($grouped[$s])) { $grouped[$s][] = $ko; }
+    else { $grouped['Pending'][] = $ko; }
+}
