@@ -40,3 +40,17 @@ kitchenStatuses$ = ['Pending','Preparing','Ready','Cancelled'];
         <div class="card-header">
             <h3><?= $icon ?> <?= h($colStatus) ?> <span class="badge badge-<?= $colStatus==='Pending'?'warning':($colStatus==='Preparing'?'info':'success') ?>"><?= count($grouped[$colStatus]) ?></span></h3>
         </div>
+
+<div class="card-body" style="padding:12px;">
+            <?php if (empty($grouped[$colStatus])): ?>
+            <p style="text-align:center;color:var(--muted);padding:20px 0;">No orders</p>
+            <?php endif; ?>
+            <?php foreach ($grouped[$colStatus] as $ko): ?>
+            <div style="border:1px solid var(--border);border-radius:6px;padding:14px;margin-bottom:12px;background:var(--light);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <strong>Order #<?= h($ko['ORDER_ID']) ?></strong>
+                    <span class="badge badge-secondary"><?= h($ko['ORDER_TYPE']) ?></span>
+                </div>
+                <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">
+                     <?= h($ko['CUSTOMER_NAME']) ?>
+                </div>
