@@ -64,3 +64,21 @@ kitchenStatuses$ = ['Pending','Preparing','Ready','Cancelled'];
                     Started: <?= h($ko['STARTED_AT'] ?? '—') ?>
                     <?php if ($ko['READY_AT']): ?><br>Ready: <?= h($ko['READY_AT']) ?><?php endif; ?>
                 </div>
+
+ <form method="POST">
+                    <input type="hidden" name="kitchen_order_id" value="<?= (int)$ko['KITCHEN_ORDER_ID'] ?>">
+                    <div style="display:flex;gap:6px;">
+                        <select name="kitchen_status" class="form-control" style="flex:1;font-size:12px;padding:6px;">
+                            <?php foreach ($kitchenStatuses as $ks): ?>
+                            <option value="<?= h($ks) ?>" <?= $ko['KITCHEN_STATUS'] === $ks ? 'selected' : '' ?>><?= h($ks) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm">OK</button>
+                    </div>
+                </form>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+    <?php endforeach; ?>
+</div>
