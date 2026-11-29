@@ -107,3 +107,28 @@ kitchenStatuses$ = ['Pending','Preparing','Ready','Cancelled'];
                 <td><?= h($ko['ORDER_TYPE']) ?></td>
                 <td><?= statusBadge($ko['KITCHEN_STATUS'] === 'Ready' ? 'Active' : ($ko['KITCHEN_STATUS'] === 'Preparing' ? 'Processing' : ($ko['KITCHEN_STATUS'] === 'Cancelled' ? 'Cancelled' : 'Pending'))) ?>
                     <span style="font-size:11px;margin-left:4px;"><?= h($ko['KITCHEN_STATUS']) ?></span>
+
+</td>
+                <td><?= h($ko['STARTED_AT'] ?? '—') ?></td>
+                <td><?= h($ko['READY_AT'] ?? '—') ?></td>
+                <td>
+                    <form method="POST" style="display:flex;gap:6px;">
+                        <input type="hidden" name="kitchen_order_id" value="<?= (int)$ko['KITCHEN_ORDER_ID'] ?>">
+                        <select name="kitchen_status" class="form-control" style="width:auto;font-size:12px;padding:5px;">
+                            <?php foreach ($kitchenStatuses as $ks): ?>
+                            <option value="<?= h($ks) ?>" <?= $ko['KITCHEN_STATUS'] === $ks ? 'selected' : '' ?>><?= h($ks) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit" class="btn btn-primary btn-sm">OK</button>
+                    </form>
+                </td>
+            </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        </div>
+        <?php endif; ?>
+    </div>
+</div>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
