@@ -56,6 +56,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Login &mdash; Restaurant DataBase</title>
     <link rel="stylesheet" href="<?= BASE_URL ?>frontend/assets/css/style.css">
 </head>
+
+
+
 <body class="login-body">
 
 <div class="login-card">
@@ -63,9 +66,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Zam Zam <br> Restaurant</h1>
     <!-- <p class="subtitle">Restaurant Management System</p> -->
 
+
     <?php if ($error): ?>
     <div class="alert alert-danger">❌ <?= h($error) ?></div>
     <?php endif; ?>
+
 
     <form method="POST" action="">
         <div class="form-group" style="text-align:left;">
@@ -79,6 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                    required
                    autofocus>
         </div>
+
 
         <div class="form-group" style="text-align:left;">
             <label for="password">Password</label>
@@ -95,6 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
              login
         </button>
     </form>
+
 
     <!-- <p style="margin-top:20px;font-size:12px;color:var(--muted);">
         Use the username and password from the APP_USER table.
