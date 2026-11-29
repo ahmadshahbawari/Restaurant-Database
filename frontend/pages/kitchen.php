@@ -82,3 +82,28 @@ kitchenStatuses$ = ['Pending','Preparing','Ready','Cancelled'];
     </div>
     <?php endforeach; ?>
 </div>
+
+<!-- Full kitchen order table -->
+
+
+
+<div class="card">
+    <div class="card-header">
+        <h3> All Kitchen Orders</h3>
+    </div>
+    <div class="card-body" style="padding:0;">
+        <?php if (empty($kitchenOrders)): ?>
+        <div class="empty-state"><div class="empty-icon"></div><p>No kitchen orders yet.</p></div>
+        <?php else: ?>
+        <div class="table-wrapper">
+        <table>
+            <thead><tr><th>Kitchen ID</th><th>Order #</th><th>Customer</th><th>Type</th><th>Status</th><th>Started</th><th>Ready</th><th>Update</th></tr></thead>
+            <tbody>
+            <?php foreach ($kitchenOrders as $ko): ?>
+            <tr>
+                <td>#<?= h($ko['KITCHEN_ORDER_ID']) ?></td>
+                <td>#<?= h($ko['ORDER_ID']) ?></td>
+                <td><?= h($ko['CUSTOMER_NAME']) ?></td>
+                <td><?= h($ko['ORDER_TYPE']) ?></td>
+                <td><?= statusBadge($ko['KITCHEN_STATUS'] === 'Ready' ? 'Active' : ($ko['KITCHEN_STATUS'] === 'Preparing' ? 'Processing' : ($ko['KITCHEN_STATUS'] === 'Cancelled' ? 'Cancelled' : 'Pending'))) ?>
+                    <span style="font-size:11px;margin-left:4px;"><?= h($ko['KITCHEN_STATUS']) ?></span>
