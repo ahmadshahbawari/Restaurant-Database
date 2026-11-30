@@ -76,4 +76,38 @@ require_once __DIR__ . '/../includes/header.php';
         </form>
     </div>
 </div>
+<?php else: ?>
+<div class="card">
+    <div class="card-header">
+        <h3> Menu Categories (<?= count($categories) ?>)</h3>
+        <a href="?action=new" class="btn btn-primary btn-sm"> Add Category</a>
+    </div>
+    <div class="card-body" style="padding:0;">
+        <?php if (empty($categories)): ?>
+        <div class="empty-state"><div class="empty-icon"></div><p>No categories found.</p></div>
+        <?php else: ?>
+        <div class="table-wrapper">
+        <table>
+            <thead><tr><th>ID</th><th>Category Name</th><th>Description</th><th>Actions</th></tr></thead>
+            <tbody>
+            <?php foreach ($categories as $c): ?>
+            <tr>
+                <td><?= h($c['CATEGORY_ID']) ?></td>
+                <td><strong><?= h($c['CATEGORY_NAME']) ?></strong></td>
+                <td><?= h($c['DESCRIPTION'] ?? '—') ?></td>
+                <td>
+                    <a href="?action=edit&id=<?= (int)$c['CATEGORY_ID'] ?>" class="btn btn-warning btn-sm"> Edit</a>
+                    <a href="?action=confirm_delete&id=<?= (int)$c['CATEGORY_ID'] ?>" class="btn btn-danger btn-sm"> Delete</a>
+                </td>
+            </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        </div>
+        <?php endif; ?>
+    </div>
+</div>
+<?php endif; ?>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
 
