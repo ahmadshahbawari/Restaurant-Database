@@ -128,3 +128,55 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
     </div>
 </div>
+
+<?php elseif ($action === 'new' || $action === 'edit'): ?>
+
+<div class="card" style="max-width:580px;">
+
+    <div class="card-header">
+        <h3>
+            <?= $action === 'new' ? 'Create App User' : 'Edit App User' ?>
+        </h3>
+
+        <a href="<?= BASE_URL ?>frontend/pages/app_users.php"
+           class="btn btn-outline btn-sm">
+            Back
+        </a>
+    </div>
+
+    <div class="card-body">
+
+        <form method="POST">
+
+            <input type="hidden" name="action"
+                   value="<?= $action === 'new' ? 'create' : 'update' ?>">
+
+            <?php if ($editRow): ?>
+                <input type="hidden" name="id"
+                       value="<?= (int)$editRow['USER_ID'] ?>">
+            <?php endif; ?>
+
+            <div class="form-group">
+                <label>Username *</label>
+
+                <input type="text"
+                       name="username"
+                       class="form-control"
+                       required
+                       value="<?= h($editRow['USERNAME'] ?? '') ?>"
+                       autocomplete="off">
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    <?= $action === 'edit'
+                        ? 'New Password <small style="font-weight:400;color:var(--muted)">(leave blank to keep current)</small>'
+                        : 'Password *' ?>
+                </label>
+
+                <input type="password"
+                       name="password"
+                       class="form-control"
+                       <?= $action === 'new' ? 'required' : '' ?>
+                       autocomplete="new-password">
