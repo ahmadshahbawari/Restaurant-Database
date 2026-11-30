@@ -30,3 +30,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     redirect('frontend/pages/menu_items.php');
 }
+$items      = getAllMenuItems();
+$categories = getAllCategories();
+$editRow    = ($action === 'edit'           && $id) ? getMenuItemById($id) : null;
+$confirmRow = ($action === 'confirm_delete' && $id) ? getMenuItemById($id) : null;
+?>
+
+<?php if ($confirmRow): ?>
+<div class="card" style="max-width:480px;">
+    <div class="card-header"><h3> Confirm Delete</h3></div>
+    <div class="card-body">
+        <div class="alert alert-warning">
+            ⚠️ Delete menu item <strong><?= h($confirmRow['ITEM_NAME']) ?></strong>? This cannot be undone.
+        </div>
+        <div style="display:flex;gap:10px;">
+            <form method="POST">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="id" value="<?= (int)$confirmRow['ITEM_ID'] ?>">
+                <button type="submit" class="btn btn-danger"> Yes, Delete</button>
+            </form>
+            <a href="<?= BASE_URL ?>frontend/pages/menu_items.php" class="btn btn-outline">Cancel</a>
+        </div>
+    </div>
+</div>
