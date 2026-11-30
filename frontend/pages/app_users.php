@@ -70,3 +70,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     redirect('frontend/pages/app_users.php');
 }
+
+// Retrieve all application users
+$users = getAllAppUsers();
+
+// Retrieve all employees
+$employees = getAllEmployees();
+
+// Retrieve selected user for editing
+$editRow = ($action === 'edit' && $id)
+    ? getAppUserById($id)
+    : null;
+
+// Retrieve selected user for deletion confirmation
+$confirmRow = ($action === 'confirm_delete' && $id)
+    ? getAppUserById($id)
+    : null;
+
+// Include shared header
+require_once __DIR__ . '/../includes/header.php';
+?>
