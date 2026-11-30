@@ -31,4 +31,49 @@ $editRow    = ($action === 'edit'           && $id) ? getCategoryById($id) : nul
 $confirmRow = ($action === 'confirm_delete' && $id) ? getCategoryById($id) : null;
 
 require_once __DIR__ . '/../includes/header.php';
-?>//
+?>
+<?php if ($confirmRow): ?>
+<div class="card" style="max-width:480px;">
+    <div class="card-header"><h3> Confirm Delete</h3></div>
+    <div class="card-body">
+        <div class="alert alert-warning">
+             Delete category <strong><?= h($confirmRow['CATEGORY_NAME']) ?></strong>? This cannot be undone.
+        </div>
+        <div style="display:flex;gap:10px;">
+            <form method="POST">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="id" value="<?= (int)$confirmRow['CATEGORY_ID'] ?>">
+                <button type="submit" class="btn btn-danger"> Yes, Delete</button>
+            </form>
+            <a href="<?= BASE_URL ?>frontend/pages/categories.php" class="btn btn-outline">Cancel</a>
+        </div>
+    </div>
+</div>
+
+<?php elseif ($action === 'new' || $action === 'edit'): ?>
+<div class="card" style="max-width:560px;">
+    <div class="card-header">
+        <h3><?= $action === 'new' ? ' Add Category' : ' Edit Category' ?></h3>
+        <a href="<?= BASE_URL ?>frontend/pages/categories.php" class="btn btn-outline btn-sm">Back</a>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <input type="hidden" name="action" value="<?= $action === 'new' ? 'create' : 'update' ?>">
+            <?php if ($editRow): ?><input type="hidden" name="id" value="<?= (int)$editRow['CATEGORY_ID'] ?>"><?php endif; ?>
+            <div class="form-group">
+                <label>Category Name *</label>
+                <input type="text" name="category_name" class="form-control" required
+                       value="<?= h($editRow['CATEGORY_NAME'] ?? '') ?>">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" class="form-control"><?= h($editRow['DESCRIPTION'] ?? '') ?></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a href="<?= BASE_URL ?>frontend/pages/categories.php" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
