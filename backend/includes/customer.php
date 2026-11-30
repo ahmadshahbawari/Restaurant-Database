@@ -13,17 +13,7 @@ function getAllCustomers(): array {
     return $rows;
 }
 
-function getCustomerById(int $id): ?array {
-    $conn = getDBConnection();
-    $sql  = "SELECT * FROM CUSTOMER WHERE CUSTOMER_ID = :id";
-    $stmt = oci_parse($conn, $sql);
-    oci_bind_by_name($stmt, ':id', $id);
-    oci_execute($stmt);
-    $row  = oci_fetch_assoc($stmt);
-    oci_free_statement($stmt);
-    oci_close($conn);
-    return $row ?: null;
-}
+
 function createCustomer(array $d): bool { 
 
    $conn = getDBConnection(); 
