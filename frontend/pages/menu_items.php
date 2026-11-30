@@ -53,3 +53,18 @@ $confirmRow = ($action === 'confirm_delete' && $id) ? getMenuItemById($id) : nul
         </div>
     </div>
 </div>
+<?php elseif ($action === 'new' || $action === 'edit'): ?>
+<div class="card" style="max-width:660px;">
+    <div class="card-header">
+        <h3><?= $action === 'new' ? ' Add Menu Item' : ' Edit Menu Item' ?></h3>
+        <a href="<?= BASE_URL ?>frontend/pages/menu_items.php" class="btn btn-outline btn-sm"> Back</a>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <input type="hidden" name="action" value="<?= $action === 'new' ? 'create' : 'update' ?>">
+            <?php if ($editRow): ?><input type="hidden" name="id" value="<?= (int)$editRow['ITEM_ID'] ?>"><?php endif; ?>
+            <div class="form-group">
+                <label>Item Name *</label>
+                <input type="text" name="item_name" class="form-control" required
+                       value="<?= h($editRow['ITEM_NAME'] ?? '') ?>">
+            </div>
