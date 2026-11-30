@@ -19,3 +19,54 @@ requireRole(['admin', 'manager']);
 // Get requested action and user ID
 $action = get('action', 'list');
 $id     = (int)get('id', '0');
+
+
+// Handle POST before any output
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $data = [
+        'username'    => post('username'),
+        'password'    => post('password'),
+        'employee_id' => (int)post('employee_id'),
+        'status'      => post('status', 'Active'),
+    ];
+
+    $postAction = post('action');
+    $postId     = (int)post('id');
+
+    // Create new application user
+    if ($postAction === 'create') {
+
+        if (empty($data['password'])) {
+            setFlash('danger', 'Password is required for new users.');
+
+        } elseif (createAppUser($data)) {
+            setFlash('success', 'User created.');
+
+        } else {
+            setFlash('danger', 'Failed — username may already exist.');
+        }
+
+    // Update existing application user
+    } elseif ($postAction === 'update') {
+
+        updateAppUser($postId, $data)
+            ? setFlash('success', 'User updated.')
+            : setFlash('danger', 'Update failed.');
+
+    // Delete application user
+    } elseif ($postAction === 'delete') {
+
+        if ($postId == $_SESSION['user_id']) {
+            setFlash('danger', 'You cannot delete your own account.');
+
+        } elseif (deleteAppUser($postId)) {
+            setFlash('success', 'User deleted.');
+
+        } else {
+            setFlash('danger', 'Failed to delete.');
+        }
+    }
+
+    redirect('frontend/pages/app_users.php');
+}
