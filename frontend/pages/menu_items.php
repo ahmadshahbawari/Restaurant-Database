@@ -68,3 +68,26 @@ $confirmRow = ($action === 'confirm_delete' && $id) ? getMenuItemById($id) : nul
                 <input type="text" name="item_name" class="form-control" required
                        value="<?= h($editRow['ITEM_NAME'] ?? '') ?>">
             </div>
+<div class="form-group">
+                <label>Description</label>
+                <textarea name="description" class="form-control"><?= h($editRow['DESCRIPTION'] ?? '') ?></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select name="category_id" class="form-control" required>
+                        <option value="">— Select Category —</option>
+                        <?php foreach ($categories as $cat): ?>
+                        <option value="<?= (int)$cat['CATEGORY_ID'] ?>"
+                            <?= (isset($editRow['CATEGORY_ID']) && $editRow['CATEGORY_ID'] == $cat['CATEGORY_ID']) ? 'selected' : '' ?>>
+                            <?= h($cat['CATEGORY_NAME']) ?>
+                        </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price ($) *</label>
+                    <input type="number" name="price" class="form-control" required step="0.01" min="0"
+                           value="<?= h($editRow['PRICE'] ?? '') ?>">
+                </div>
+            </div>
