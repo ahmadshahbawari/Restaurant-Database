@@ -180,3 +180,67 @@ require_once __DIR__ . '/../includes/header.php';
                        class="form-control"
                        <?= $action === 'new' ? 'required' : '' ?>
                        autocomplete="new-password">
+
+<?php else: ?>
+
+<div class="card">
+
+    <div class="card-header">
+
+        <h3>App Users (<?= count($users) ?>)</h3>
+
+        <a href="?action=new" class="btn btn-primary btn-sm">
+            Create User
+        </a>
+
+    </div>
+
+    <div class="card-body" style="padding:0;">
+
+        <?php if (empty($users)): ?>
+
+            <div class="empty-state">
+                <div class="empty-icon"></div>
+                <p>No users found.</p>
+            </div>
+
+        <?php else: ?>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <?php foreach ($users as $u): ?>
+
+                        <tr>
+
+                            <td><?= h($u['USER_ID']) ?></td>
+
+                            <td>
+                                <strong><?= h($u['USERNAME']) ?></strong>
+
+                                <?php if ($u['USER_ID'] == $_SESSION['user_id']): ?>
+                                    <span class="badge badge-info"
+                                          style="margin-left:4px;">
+                                        You
+                                    </span>
+                                <?php endif; ?>
+                            </td>
+
+                            <td><?= h($u['FULL_NAME'] ?? '—') ?></td>
+
+                            <td><?= h($u['ROLE']
