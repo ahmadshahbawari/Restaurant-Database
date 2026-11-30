@@ -244,3 +244,5 @@ require_once __DIR__ . '/../includes/header.php';
                             <td><?= h($u['FULL_NAME'] ?? '—') ?></td>
 
                             <td><?= h($u['ROLE']
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
