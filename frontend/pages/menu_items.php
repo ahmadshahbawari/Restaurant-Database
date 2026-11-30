@@ -91,3 +91,17 @@ $confirmRow = ($action === 'confirm_delete' && $id) ? getMenuItemById($id) : nul
                            value="<?= h($editRow['PRICE'] ?? '') ?>">
                 </div>
             </div>
+<div class="form-group">
+                <label>Availability</label>
+                <select name="availability" class="form-control">
+                    <option value="Yes" <?= (($editRow['AVAILABILITY'] ?? 'Yes') === 'Yes') ? 'selected' : '' ?>>Yes — Available</option>
+                    <option value="No"  <?= (($editRow['AVAILABILITY'] ?? '') === 'No')     ? 'selected' : '' ?>>No  — Unavailable</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary"> Save Item</button>
+                <a href="<?= BASE_URL ?>frontend/pages/menu_items.php" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
