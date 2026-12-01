@@ -134,3 +134,45 @@ require_once __DIR__ . '/../includes/header.php';
         </form>
     </div>
 </div>
+
+<?php else: ?>
+<div class="card">
+    <div class="card-header">
+        <h3> Employees (<?= count($employees) ?>)</h3>
+        <a href="?action=new" class="btn btn-primary btn-sm">Add Employee</a>
+    </div>
+    <div class="card-body" style="padding:0;">
+        <?php if (empty($employees)): ?>
+        <div class="empty-state"><div class="empty-icon"></div><p>No employees found.</p></div>
+        <?php else: ?>
+        <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>Name</th><th>Phone</th><th>Role</th>
+                    <th>Salary</th><th>Hire Date</th><th>Status</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($employees as $e): ?>
+            <tr>
+                <td><?= h($e['EMPLOYEE_ID']) ?></td>
+                <td><strong><?= h($e['FIRST_NAME'].' '.$e['LAST_NAME']) ?></strong></td>
+                <td><?= h($e['PHONE'] ?? '—') ?></td>
+                <td><?= h($e['ROLE'] ?? '—') ?></td>
+                <td><?= money((float)($e['SALARY'] ?? 0)) ?></td>
+                <td><?= h($e['HIRE_DATE'] ?? '—') ?></td>
+                <td><?= statusBadge($e['STATUS'] ?? 'Inactive') ?></td>
+                <td>
+                    <a href="?action=edit&id=<?= (int)$e['EMPLOYEE_ID'] ?>" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="?action=confirm_delete&id=<?= (int)$e['EMPLOYEE_ID'] ?>" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        </div>
+        <?php endif; ?>
+    </div>
+</div>
+<?php endif; ?>
