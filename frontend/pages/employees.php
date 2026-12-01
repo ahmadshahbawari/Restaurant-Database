@@ -67,3 +67,70 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
     </div>
 </div>
+
+<?php elseif ($action === 'new' || $action === 'edit'): ?>
+<div class="card" style="max-width:700px;">
+    <div class="card-header">
+        <h3><?= $action === 'new' ? 'Add Employee' : 'Edit Employee' ?></h3>
+        <a href="<?= BASE_URL ?>frontend/pages/employees.php" class="btn btn-outline btn-sm">← Back</a>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <input type="hidden" name="action" value="<?= $action === 'new' ? 'create' : 'update' ?>">
+            <?php if ($editRow): ?><input type="hidden" name="id" value="<?= (int)$editRow['EMPLOYEE_ID'] ?>"><?php endif; ?>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" name="first_name" class="form-control" required
+                           value="<?= h($editRow['FIRST_NAME'] ?? '') ?>">
+                </div>
+                <div class="form-group">
+                    <label>Last Name *</label>
+                    <input type="text" name="last_name" class="form-control" required
+                           value="<?= h($editRow['LAST_NAME'] ?? '') ?>">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" name="phone" class="form-control"
+                           value="<?= h($editRow['PHONE'] ?? '') ?>">
+                </div>
+                <div class="form-group">
+                    <label>Role *</label>
+                    <select name="role" class="form-control" required>
+                        <option value="">— Select Role —</option>
+                        <?php foreach ($roles as $r): ?>
+                        <option value="<?= h($r) ?>" <?= (($editRow['ROLE'] ?? '') === $r) ? 'selected' : '' ?>>
+                            <?= h($r) ?>
+                        </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Salary ($)</label>
+                    <input type="number" name="salary" class="form-control" step="0.01" min="0"
+                           value="<?= h($editRow['SALARY'] ?? '') ?>">
+                </div>
+                <div class="form-group">
+                    <label>Hire Date</label>
+                    <input type="date" name="hire_date" class="form-control"
+                           value="<?= h($editRow['HIRE_DATE'] ?? date('Y-m-d')) ?>">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Status</label>
+                <select name="status" class="form-control">
+                    <option value="Active"   <?= (($editRow['STATUS'] ?? 'Active') === 'Active')   ? 'selected' : '' ?>>Active</option>
+                    <option value="Inactive" <?= (($editRow['STATUS'] ?? '') === 'Inactive') ? 'selected' : '' ?>>Inactive</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary"> Save</button>
+                <a href="<?= BASE_URL ?>frontend/pages/employees.php" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
