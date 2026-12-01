@@ -105,3 +105,21 @@ $confirmRow = ($action === 'confirm_delete' && $id) ? getMenuItemById($id) : nul
         </form>
     </div>
 </div>
+
+
+<?php else: ?>
+<div class="card">
+    <div class="card-header">
+        <h3> Menu Items (<?= count($items) ?>)</h3>
+        <a href="?action=new" class="btn btn-primary btn-sm"> Add Item</a>
+    </div>
+    <div class="card-body" style="padding:0;">
+        <?php if (empty($items)): ?>
+        <div class="empty-state"><div class="empty-icon"></div><p>No menu items found.</p></div>
+        <?php else: ?>
+        <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Item Name</th><th>Category</th><th>Price</th><th>Available</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
