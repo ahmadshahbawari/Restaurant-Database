@@ -37,3 +37,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     redirect('frontend/pages/employees.php');
 } 
+$employees  = getAllEmployees();
+
+$editRow    = ($action === 'edit' && $id)
+              ? getEmployeeById($id) : null;
+
+$confirmRow = ($action === 'confirm_delete' && $id)
+              ? getEmployeeById($id) : null;
+
+$roles = ['Manager', 'Waiter', 'Chef', 'Cashier', 'Delivery', 'Admin'];
+
+require_once __DIR__ . '/../includes/header.php';
+?>
