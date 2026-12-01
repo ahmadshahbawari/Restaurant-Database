@@ -123,3 +123,28 @@ $confirmRow = ($action === 'confirm_delete' && $id) ? getMenuItemById($id) : nul
                 <tr><th>ID</th><th>Item Name</th><th>Category</th><th>Price</th><th>Available</th><th>Actions</th></tr>
             </thead>
             <tbody>
+<?php foreach ($items as $m): ?>
+            <tr>
+                <td><?= h($m['ITEM_ID']) ?></td>
+                <td>
+                    <strong><?= h($m['ITEM_NAME']) ?></strong><br>
+                    <small style="color:var(--muted)"><?= h(substr($m['DESCRIPTION'] ?? '', 0, 60)) ?></small>
+                </td>
+                <td><?= h($m['CATEGORY_NAME']) ?></td>
+                <td><?= money((float)$m['PRICE']) ?></td>
+                <td><?= statusBadge($m['AVAILABILITY'] === 'Yes' ? 'Active' : 'Inactive') ?></td>
+                <td>
+                    <a href="?action=edit&id=<?= (int)$m['ITEM_ID'] ?>" class="btn btn-warning btn-sm">Edit</a>
+                    <a href="?action=confirm_delete&id=<?= (int)$m['ITEM_ID'] ?>" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+        </div>
+        <?php endif; ?>
+    </div>
+</div>
+<?php endif; ?>
+
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
