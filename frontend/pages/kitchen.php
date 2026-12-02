@@ -2,8 +2,11 @@
 define('BASE_URL', '/Restaurant DataBase/');
 $pageTitle = 'Kitchen Board';
 require_once __DIR__ . '/../../backend/includes/kitchen.php';
-require_once __DIR__ . '/../includes/header.php';
+ require_once __DIR__ . '/../../backend/config/session.php';
+require_once __DIR__ . '/../../backend/includes/helpers.php';
+
 // Kitchen accessible to admin, manager, cashier, waiter, chef, staff
+requireLogin();
 requireRole(['admin', 'manager', 'cashier', 'waiter', 'chef', 'staff']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
