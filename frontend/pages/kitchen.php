@@ -29,9 +29,11 @@ foreach ($kitchenOrders as $ko) {
     else { $grouped['Pending'][] = $ko; }
 }
 
-$kitchenStatuses = ['Pending','Preparing','Ready','Cancelled'];
-?>
 
+$kitchenStatuses = ['Pending','Preparing','Ready','Cancelled'];
+
+require_once __DIR__ . '/../includes/header.php';
+?>
 
 
 <!-- Kanban-style board -->
