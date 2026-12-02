@@ -1,4 +1,4 @@
-//
+
 <?php
 
 define('BASE_URL', '/Restaurant DataBase/');
@@ -68,6 +68,8 @@ oci_free_statement($r6);
 
 // Close database connection
 oci_close($conn);
+?>
+
 <!-- Stat Cards -->
 <div class="stats-grid">
 
