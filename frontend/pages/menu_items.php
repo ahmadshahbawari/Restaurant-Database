@@ -3,8 +3,10 @@ define('BASE_URL', '/Restaurant DataBase/');
 $pageTitle = 'Menu Items';
 require_once __DIR__ . '/../../backend/includes/menu_item.php';
 require_once __DIR__ . '/../../backend/includes/category.php';
-require_once __DIR__ . '/../includes/header.php';
+ require_once __DIR__ . '/../../backend/config/session.php';
+require_once __DIR__ . '/../../backend/includes/helpers.php';
 // Menu items accessible to admin, manager, cashier, waiter, chef
+requireLogin();
 requireRole(['admin', 'manager', 'cashier', 'waiter', 'chef']);
 
 $action = get('action', 'list');
@@ -34,6 +36,7 @@ $items      = getAllMenuItems();
 $categories = getAllCategories();
 $editRow    = ($action === 'edit'           && $id) ? getMenuItemById($id) : null;
 $confirmRow = ($action === 'confirm_delete' && $id) ? getMenuItemById($id) : null;
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <?php if ($confirmRow): ?>
